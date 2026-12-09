@@ -1052,7 +1052,7 @@ async def public_sub_page(uuid_key: str, request: Request):
         sub = next(({"sub_id": sid, **s} for sid, s in SUBS.items() if s.get("uuid_key") == uuid_key), None)
     if not sub:
         return HTMLResponse("<h2 style='font-family:sans-serif;padding:40px'>گروه پیدا نشد</h2>", status_code=404)
-    return HTMLResponse(content=get_public_page_html(uuid_key))
+    return HTMLResponse(content=apply_branding(get_public_page_html(uuid_key)))
 
 @app.get("/api/public/sub/{uuid_key}")
 async def public_sub_data(uuid_key: str, request: Request):
@@ -1113,19 +1113,20 @@ async def public_sub_data(uuid_key: str, request: Request):
 
 # ── HTML Pages (login + dashboard) ───────────────────────────────────────────
 from pages import LOGIN_HTML, DASHBOARD_HTML
+from brand_theme import apply_branding
 
 @app.get("/login", response_class=HTMLResponse)
 async def login_page(request: Request):
     if await is_valid_session(request.cookies.get(SESSION_COOKIE)):
         return RedirectResponse(url="/dashboard")
-    return HTMLResponse(content=LOGIN_HTML)
+    return HTMLResponse(content=apply_branding(LOGIN_HTML))
 
 @app.get("/dashboard", response_class=HTMLResponse)
 async def dashboard(request: Request):
     if not await is_valid_session(request.cookies.get(SESSION_COOKIE)):
         return RedirectResponse(url="/login")
     await ensure_default_link()
-    return HTMLResponse(content=DASHBOARD_HTML)
+    return HTMLResponse(content=apply_branding(DASHBOARD_HTML))
 
 @app.get("/test-ws", response_class=HTMLResponse)
 async def test_ws_redirect():
