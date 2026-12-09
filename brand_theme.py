@@ -47,13 +47,15 @@ _COLOR_REPLACEMENTS = (
 )
 
 _VISIBLE_BRANDING = (
-    ("<title>ورود · Gateway</title>", "<title>ورود · VLESS Gateway</title>"),
-    ("<title>Gateway</title>", "<title>VLESS Gateway</title>"),
-    ("<title>Gateway Sub</title>", "<title>VLESS Gateway · Subscription</title>"),
-    ('alt="Gateway"', 'alt="VLESS Gateway"'),
-    ('class="brand-name">Gateway</div>', 'class="brand-name">VLESS Gateway</div>'),
-    ('class="mob-title">Gateway</span>', 'class="mob-title">VLESS Gateway</span>'),
-    ('class="logo-name">Gateway</div>', 'class="logo-name">VLESS Gateway</div>'),
+    ("<title>ورود · Gateway</title>", "<title>ورود · MMD BLUE · VLESS VPN/Proxy</title>"),
+    ("<title>Gateway</title>", "<title>MMD BLUE · VLESS VPN/Proxy</title>"),
+    ("<title>Gateway Sub</title>", "<title>MMD BLUE · VLESS Subscription</title>"),
+    ('alt="Gateway"', 'alt="MMD BLUE · VLESS VPN/Proxy"'),
+    ('class="brand-name">Gateway</div>', 'class="brand-name">MMD BLUE</div>'),
+    ('class="mob-title">Gateway</span>', 'class="mob-title">MMD BLUE</span>'),
+    ('class="logo-name">Gateway</div>', 'class="logo-name">MMD BLUE</div>'),
+    ('class="brand-sub">v11</div>', 'class="brand-sub">VLESS VPN / Proxy</div>'),
+    ('class="logo-sub">v11</div>', 'class="logo-sub">VLESS VPN / Proxy</div>'),
 )
 
 
@@ -63,5 +65,5 @@ def apply_branding(html: str) -> str:
         html = html.replace(old, new)
     for old, new in _VISIBLE_BRANDING:
         html = html.replace(old, new)
-    html = re.sub(r"(?<!VLESS )Gateway v11", "VLESS Gateway v11", html)
+    html = re.sub(r"(?<!MMD BLUE · )Gateway v11", "MMD BLUE · VLESS/Proxy", html)
     return html
